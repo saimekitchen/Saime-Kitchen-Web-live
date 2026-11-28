@@ -147,6 +147,29 @@ export default function App() {
     updateRouteMetadata(route, currentLang);
   }, [route, currentLang]);
 
+  // Fire Meta Pixel ViewContent event exclusively on the English Food page (/food)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const win = window as unknown as {
+      fbq?: (...args: unknown[]) => void;
+      __fbqFoodEnTracked?: boolean;
+    };
+
+    if (activePage === 'food' && currentLang === 'en') {
+      if (win.__fbqFoodEnTracked) {
+        win.__fbqFoodEnTracked = false;
+        return;
+      }
+      if (typeof win.fbq === 'function') {
+        win.fbq('track', 'ViewContent', {
+          content_ids: 'food_en',
+        });
+      }
+    } else {
+      win.__fbqFoodEnTracked = false;
+    }
+  }, [activePage, currentLang]);
+
   // Intercept internal link clicks for seamless SPA navigation while keeping real hrefs for crawlers
   useEffect(() => {
     const handleDocumentClick = (e: MouseEvent) => {
