@@ -595,6 +595,21 @@ function prerender() {
   </head>`;
     html = html.replace('</head>', hreflangTags);
 
+    // 9. Inject Meta Pixel ViewContent script ONLY on the English Food page (/food)
+    if (route.path === '/food') {
+      const fbqFoodEnScript = `
+    <script>
+      if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', {
+          content_ids: 'food_en',
+        });
+        window.__fbqFoodEnTracked = true;
+      }
+    </script>
+  </body>`;
+      html = html.replace('</body>', fbqFoodEnScript);
+    }
+
     // Write directory index: dist/<route>/index.html
     const outPath = path.resolve(targetDir, 'index.html');
     fs.writeFileSync(outPath, html, 'utf8');
