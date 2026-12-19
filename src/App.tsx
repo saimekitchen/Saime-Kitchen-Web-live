@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { FoodPage } from './components/FoodPage';
 import { CocktailPage } from './components/CocktailPage';
 import { ArticlesPage } from './components/ArticlesPage';
+import { ExperiencePage } from './components/ExperiencePage';
 import { ImageLightboxModal } from './components/ImageLightboxModal';
 import { MobileStickyDirectionsBar } from './components/MobileStickyDirectionsBar';
 import {
@@ -60,7 +61,9 @@ export default function App() {
         window.location.pathname === '/cocktails' ||
         window.location.pathname === '/cocktail' ||
         window.location.pathname === '/articles' ||
-        window.location.pathname.startsWith('/articles/');
+        window.location.pathname.startsWith('/articles/') ||
+        window.location.pathname === '/experience' ||
+        window.location.pathname === '/experiences';
       if (isPathExplicitEn) return 'en';
     }
     return detectUserLanguage();
@@ -215,6 +218,8 @@ export default function App() {
       navigateTo(isVi ? '/vn/cocktails' : '/cocktails');
     } else if (page === 'articles') {
       navigateTo(isVi ? '/vn/articles' : '/articles');
+    } else if (page === 'experience') {
+      navigateTo(isVi ? '/vn/experience' : '/experience');
     }
   };
 
@@ -294,6 +299,13 @@ export default function App() {
             onNavigatePairing={handleNavigatePairing}
             onSwitchToFoodPage={() => handlePageChange('food')}
             currentLang={currentLang}
+            onOpenReservation={handleOpenReservation}
+          />
+        ) : activePage === 'experience' ? (
+          <ExperiencePage
+            currentLang={currentLang}
+            onSwitchToFoodPage={() => handlePageChange('food')}
+            onSwitchToCocktailPage={() => handlePageChange('cocktail')}
             onOpenReservation={handleOpenReservation}
           />
         ) : (

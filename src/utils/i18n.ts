@@ -11,6 +11,7 @@ export interface TranslationDictionary {
   pageFood: string;
   pageCocktail: string;
   pageArticles: string;
+  pageExperience: string;
   viewLookbook: string;
   viewGrid: string;
   bookTable: string;
@@ -100,6 +101,8 @@ export interface TranslationDictionary {
   footerFoodCardDesc: string;
   footerCocktailCardTitle: string;
   footerCocktailCardDesc: string;
+  footerExperienceCardTitle: string;
+  footerExperienceCardDesc: string;
   footerJoinUsTitle: string;
   footerJoinUsDesc: string;
   footerReserveBtn: string;
@@ -169,6 +172,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     pageFood: 'Food',
     pageCocktail: 'Cocktails',
     pageArticles: 'Articles',
+    pageExperience: 'Experience',
     viewLookbook: 'Lookbook',
     viewGrid: 'Grid',
     bookTable: 'Book Table',
@@ -276,6 +280,8 @@ export const translations: Record<Language, TranslationDictionary> = {
     footerFoodCardDesc: '12 fusion sharing dishes, starters, mains and desserts.',
     footerCocktailCardTitle: 'Cocktails',
     footerCocktailCardDesc: 'Authentic elements, clarified sips and craft cocktail mixology.',
+    footerExperienceCardTitle: 'Experiences',
+    footerExperienceCardDesc: 'Hands-on cocktail crafting & phở mixology workshops on Airbnb.',
     footerJoinUsTitle: 'Join Us at Saime Introverts',
     footerJoinUsDesc: 'Tables, cocktail counter and open patio seating in Hoi An',
     footerReserveBtn: 'Reserve a Table',
@@ -341,6 +347,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     pageFood: 'Thực đơn',
     pageCocktail: 'Cocktail',
     pageArticles: 'Bài Viết',
+    pageExperience: 'Trải nghiệm',
     viewLookbook: 'Tạp chí',
     viewGrid: 'Lưới ảnh',
     bookTable: 'Đặt Bàn',
@@ -448,6 +455,8 @@ export const translations: Record<Language, TranslationDictionary> = {
     footerFoodCardDesc: '12 món ăn fusion, khai vị, món chính và tráng miệng.',
     footerCocktailCardTitle: 'Menu Cocktail',
     footerCocktailCardDesc: 'Nguyên liệu bản địa, cocktail làm trong và nghệ thuật mixology.',
+    footerExperienceCardTitle: 'Trải Nghiệm',
+    footerExperienceCardDesc: 'Tự thiết kế cocktail signature & workshop pha chế phở trên Airbnb.',
     footerJoinUsTitle: 'Ghé Thăm Saime Introverts',
     footerJoinUsDesc: 'Bàn ăn trong nhà, quầy cocktail và không gian sân vườn thoáng đãng',
     footerReserveBtn: 'Đặt Bàn Ngay',

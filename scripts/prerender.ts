@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { ARTICLES_DATA, RestaurantReview } from '../src/data/articlesData';
+import { EXPERIENCE_ITEMS } from '../src/data/experienceData';
 
 interface RouteMetadata {
   path: string;
@@ -55,6 +56,26 @@ const routes: RouteMetadata[] = [
     alternateEn: 'https://www.saimekb.com/articles',
     alternateVi: 'https://www.saimekb.com/vn/articles',
     h1: 'Stories & Culinary Guides | Saime Introverts Hoi An',
+  },
+  {
+    path: '/experience',
+    lang: 'en',
+    title: 'Cocktail Making Experiences on Airbnb | Saime Introverts Hoi An',
+    description: 'Book hands-on cocktail experiences in Hoi An on Airbnb: Design Your Signature Cocktail (400,000 VND) and Secret of Phở Cocktail Making Class (600,000 VND).',
+    canonical: 'https://www.saimekb.com/experience',
+    alternateEn: 'https://www.saimekb.com/experience',
+    alternateVi: 'https://www.saimekb.com/vn/experience',
+    h1: 'Hands-On Cocktail Experiences in Hoi An | Saime Introverts',
+  },
+  {
+    path: '/experiences',
+    lang: 'en',
+    title: 'Cocktail Making Experiences on Airbnb | Saime Introverts Hoi An',
+    description: 'Book hands-on cocktail experiences in Hoi An on Airbnb: Design Your Signature Cocktail (400,000 VND) and Secret of Phở Cocktail Making Class (600,000 VND).',
+    canonical: 'https://www.saimekb.com/experience',
+    alternateEn: 'https://www.saimekb.com/experience',
+    alternateVi: 'https://www.saimekb.com/vn/experience',
+    h1: 'Hands-On Cocktail Experiences in Hoi An | Saime Introverts',
   },
   {
     path: '/articles/top-8-fine-dining-fusion-hoi-an',
@@ -186,6 +207,26 @@ const routes: RouteMetadata[] = [
     h1: 'Cẩm Nang Ẩm Thực & Quán Bar Hội An | Saime Introverts',
   },
   {
+    path: '/vn/experience',
+    lang: 'vi',
+    title: 'Trải Nghiệm Pha Chế Cocktail Airbnb | Saime Hội An',
+    description: 'Tham gia workshop tự thiết kế cocktail signature (400.000₫) và lớp học pha chế cocktail gia vị phở (600.000₫) cùng Saime Introverts tại Hội An.',
+    canonical: 'https://www.saimekb.com/vn/experience',
+    alternateEn: 'https://www.saimekb.com/experience',
+    alternateVi: 'https://www.saimekb.com/vn/experience',
+    h1: 'Trải Nghiệm Pha Chế Cocktail Cùng Saime Tại Hội An',
+  },
+  {
+    path: '/vn/experiences',
+    lang: 'vi',
+    title: 'Trải Nghiệm Pha Chế Cocktail Airbnb | Saime Hội An',
+    description: 'Tham gia workshop tự thiết kế cocktail signature (400.000₫) và lớp học pha chế cocktail gia vị phở (600.000₫) cùng Saime Introverts tại Hội An.',
+    canonical: 'https://www.saimekb.com/vn/experience',
+    alternateEn: 'https://www.saimekb.com/experience',
+    alternateVi: 'https://www.saimekb.com/vn/experience',
+    h1: 'Trải Nghiệm Pha Chế Cocktail Cùng Saime Tại Hội An',
+  },
+  {
     path: '/vn/articles/top-8-fine-dining-fusion-hoi-an',
     lang: 'vi',
     title: 'Top 8 Nhà Hàng Fine Dining & Fusion Tại Hội An | Saime',
@@ -263,6 +304,55 @@ const routes: RouteMetadata[] = [
     articleSlug: 'scenic-hoi-an-sightseeing',
   },
 ];
+
+function generateExperienceSemanticHtml(isVi: boolean): string {
+  const heading = isVi
+    ? 'Trải Nghiệm Pha Chế Cocktail Airbnb Tại Saime Introverts Hội An'
+    : 'Hands-On Cocktail Experiences on Airbnb at Saime Introverts Hoi An';
+  const intro = isVi
+    ? 'Đặt trực tiếp các buổi workshop pha chế cocktail cùng đội ngũ Saime Introverts tại 144 Lý Thái Tổ, Hội An trên Airbnb.'
+    : 'Book intimate, hands-on cocktail workshops hosted by Saime Introverts at 144 Ly Thai To, Hoi An directly on Airbnb.';
+
+  return `
+      <main class="sr-only">
+        <section>
+          <h1>${heading}</h1>
+          <p>${intro}</p>
+          <ul>
+            ${EXPERIENCE_ITEMS.map((exp) => {
+              const title = isVi ? exp.titleVi : exp.title;
+              const desc = isVi ? exp.descriptionVi : exp.description;
+              const price = isVi ? exp.priceVi : exp.price;
+              const unit = isVi ? exp.priceUnitVi : exp.priceUnit;
+              const reviewsHtml = (exp.initialReviews || [])
+                .map(
+                  (r) =>
+                    `<li><blockquote><p>${r.text}</p><footer>${r.author}${r.location ? ` (${r.location})` : ''} — ${r.rating}/5</footer></blockquote></li>`
+                )
+                .join('\n                ');
+              return `
+            <li>
+              <article>
+                <h2><a href="${exp.airbnbUrl}" rel="noopener noreferrer">${title}</a></h2>
+                <img src="${exp.image}" alt="${isVi ? exp.imageAltVi : exp.imageAlt}" width="1200" height="800" />
+                <p><strong>${price} / ${unit}</strong>${exp.rating ? ` • ${exp.rating}/5 (${exp.reviewCount || 0} reviews)` : ''}</p>
+                <p>${desc}</p>
+                <p><a href="${exp.airbnbUrl}" rel="noopener noreferrer">${isVi ? 'Đặt trên Airbnb' : 'Book on Airbnb'}</a></p>
+                ${reviewsHtml ? `<h3>${isVi ? 'Đánh giá trên Airbnb' : 'Airbnb Reviews'}</h3><ul>${reviewsHtml}</ul>` : ''}
+              </article>
+            </li>`;
+            }).join('\n')}
+          </ul>
+          <nav aria-label="Primary Menus">
+            <ul>
+              <li><a href="${isVi ? '/vn/food' : '/food'}">${isVi ? 'Thực Đơn Món Ăn Fusion Tuổi Thơ' : 'Food Lab Menu'}</a></li>
+              <li><a href="${isVi ? '/vn/cocktails' : '/cocktails'}">${isVi ? '12 Ly Cocktail Đặc Sản Ba Miền' : '12 Regional Cocktails'}</a></li>
+              <li><a href="${isVi ? '/vn/articles' : '/articles'}">${isVi ? 'Cẩm Nang Ẩm Thực' : 'Articles &amp; Guides'}</a></li>
+            </ul>
+          </nav>
+        </section>
+      </main>`;
+}
 
 function generateArticlesIndexSemanticHtml(isVi: boolean): string {
   const heading = isVi ? 'Cẩm Nang Ẩm Thực &amp; Du Lịch Hội An | Saime Introverts' : 'Hoi An Culinary, Nightlife &amp; Travel Guides | Saime Introverts';
@@ -577,6 +667,14 @@ function prerender() {
     } else if (route.path === '/articles' || route.path === '/vn/articles') {
       const indexBodyHtml = generateArticlesIndexSemanticHtml(route.lang === 'vi');
       html = html.replace(/<main class="sr-only">[\s\S]*?<\/main>/, indexBodyHtml.trim());
+    } else if (
+      route.path === '/experience' ||
+      route.path === '/experiences' ||
+      route.path === '/vn/experience' ||
+      route.path === '/vn/experiences'
+    ) {
+      const expBodyHtml = generateExperienceSemanticHtml(route.lang === 'vi');
+      html = html.replace(/<main class="sr-only">[\s\S]*?<\/main>/, expBodyHtml.trim());
     } else {
       // General H1 replacement
       html = html.replace(/<h1[^>]*>.*?<\/h1>/, `<h1>${route.h1}</h1>`);

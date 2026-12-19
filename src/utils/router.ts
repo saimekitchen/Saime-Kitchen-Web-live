@@ -49,7 +49,22 @@ export function parseRoute(rawPath: string): RouteState {
     };
   }
 
-  // 3. Cocktail menu page: /cocktails, /cocktail, /drinks or /vn/cocktails
+  // 3. Experience page: /experience, /experiences or /vn/experience, /vn/experiences
+  if (
+    subPath === '/experience' ||
+    subPath === '/experience/' ||
+    subPath === '/experiences' ||
+    subPath === '/experiences/'
+  ) {
+    return {
+      page: 'experience',
+      articleSlug: null,
+      pathname: isVi ? '/vn/experience' : '/experience',
+      lang,
+    };
+  }
+
+  // 4. Cocktail menu page: /cocktails, /cocktail, /drinks or /vn/cocktails
   if (
     subPath === '/cocktail' ||
     subPath === '/cocktail/' ||
@@ -96,6 +111,8 @@ export function switchLanguageUrl(currentPathname: string, targetLang: Language)
     baseCanonical = '/cocktails';
   } else if (parsed.page === 'articles') {
     baseCanonical = parsed.articleSlug ? `/articles/${parsed.articleSlug}` : '/articles';
+  } else if (parsed.page === 'experience') {
+    baseCanonical = '/experience';
   }
   return getLocalizedPath(baseCanonical, targetLang);
 }
@@ -175,6 +192,15 @@ export function updateRouteMetadata(route: RouteState, lang: Language): void {
     description = isVi
       ? 'Hành trình 12 ly cocktail đặc sản ba miền độc bản cùng kỹ thuật làm trong và phối trộn hương vị tại Saime Introverts Hội An.'
       : 'A sensory journey across Vietnam in 12 signature cocktails. Clarified craft cocktails and liquid chemistry at Saime Introverts Hoi An.';
+  } else if (route.page === 'experience') {
+    title = isVi
+      ? 'Trải Nghiệm Pha Chế Cocktail Airbnb | Saime Hội An'
+      : 'Cocktail Making Experiences on Airbnb | Saime Introverts Hoi An';
+    description = isVi
+      ? 'Tham gia workshop tự thiết kế cocktail signature (400.000₫) và lớp học pha chế cocktail gia vị phở (600.000₫) cùng Saime Introverts tại Hội An.'
+      : 'Book hands-on cocktail experiences in Hoi An on Airbnb: Design Your Signature Cocktail (400,000 VND) and Secret of Phở Cocktail Making Class (600,000 VND).';
+    ogImage =
+      'https://a0.muscache.com/im/pictures/Mt/MtTemplate-7138897/original/6852e494-13bd-407e-83b6-4fff25f28dd4.png?im_w=1200';
   } else if (route.page === 'articles') {
     if (route.articleSlug) {
       const article = findArticleBySlug(route.articleSlug);

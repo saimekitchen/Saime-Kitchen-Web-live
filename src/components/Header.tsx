@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
           </div>
 
-          {/* Desktop-only Center 2-Page Primary Navigation Switcher */}
+          {/* Desktop-only Center 4-Page Primary Navigation Switcher */}
           <nav
             className="hidden md:flex items-center p-1 rounded-full bg-white/[0.05] border border-white/10 shadow-inner"
             id="main-two-page-nav"
@@ -57,13 +57,13 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 onPageChange('food');
               }}
-              className={`relative px-5 lg:px-7 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-200 ${
+              className={`relative px-3.5 lg:px-5 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
                 activePage === 'food'
                   ? 'text-white bg-[#e63946] shadow-md shadow-[#e63946]/25'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
               }`}
             >
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-1.5">
                 <span className="text-[10px] opacity-75">01</span>
                 <span>{t.pageFood}</span>
               </span>
@@ -76,13 +76,13 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 onPageChange('cocktail');
               }}
-              className={`relative px-5 lg:px-7 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-200 ${
+              className={`relative px-3.5 lg:px-5 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
                 activePage === 'cocktail'
                   ? 'text-white bg-[#e63946] shadow-md shadow-[#e63946]/25'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
               }`}
             >
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-1.5">
                 <span className="text-[10px] opacity-75">02</span>
                 <span>{t.pageCocktail}</span>
               </span>
@@ -95,15 +95,34 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 onPageChange('articles');
               }}
-              className={`relative px-5 lg:px-7 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-200 ${
+              className={`relative px-3.5 lg:px-5 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
                 activePage === 'articles'
                   ? 'text-white bg-[#e63946] shadow-md shadow-[#e63946]/25'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
               }`}
             >
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-1.5">
                 <span className="text-[10px] opacity-75">03</span>
                 <span>{t.pageArticles}</span>
+              </span>
+            </a>
+
+            <a
+              id="nav-experience-btn"
+              href={currentLang === 'vi' ? '/vn/experience' : '/experience'}
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange('experience');
+              }}
+              className={`relative px-3.5 lg:px-5 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
+                activePage === 'experience'
+                  ? 'text-white bg-[#e63946] shadow-md shadow-[#e63946]/25'
+                  : 'text-white/70 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <span className="flex items-center gap-1.5">
+                <span className="text-[10px] opacity-75">04</span>
+                <span>{t.pageExperience}</span>
               </span>
             </a>
           </nav>
@@ -157,10 +176,10 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Mobile Sub-Navigation Bar: Segmented Switcher for 01 Food, 02 Cocktails & 03 Articles */}
+        {/* Mobile Sub-Navigation Bar: Segmented Switcher for 01 Food, 02 Cocktails, 03 Articles & 04 Experience */}
         <div className="md:hidden pb-3 pt-0">
           <nav
-            className="grid grid-cols-3 p-1 rounded-xl bg-white/[0.05] border border-white/10 shadow-inner w-full gap-1"
+            className="grid grid-cols-4 p-1 rounded-xl bg-white/[0.05] border border-white/10 shadow-inner w-full gap-1"
             id="mobile-two-page-nav"
           >
             <a
@@ -170,13 +189,12 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 onPageChange('food');
               }}
-              className={`py-2 px-1.5 rounded-lg text-xs font-bold tracking-wide transition-all duration-200 flex items-center justify-center gap-1.5 ${
+              className={`py-2 px-1 rounded-lg text-[11px] font-bold tracking-tight transition-all duration-200 flex items-center justify-center min-w-0 ${
                 activePage === 'food'
                   ? 'text-white bg-[#e63946] shadow-sm shadow-[#e63946]/40'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
               }`}
             >
-              <span className="text-[10px] opacity-75">01</span>
               <span className="truncate">{t.pageFood}</span>
             </a>
 
@@ -187,13 +205,12 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 onPageChange('cocktail');
               }}
-              className={`py-2 px-1.5 rounded-lg text-xs font-bold tracking-wide transition-all duration-200 flex items-center justify-center gap-1.5 ${
+              className={`py-2 px-1 rounded-lg text-[11px] font-bold tracking-tight transition-all duration-200 flex items-center justify-center min-w-0 ${
                 activePage === 'cocktail'
                   ? 'text-white bg-[#e63946] shadow-sm shadow-[#e63946]/40'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
               }`}
             >
-              <span className="text-[10px] opacity-75">02</span>
               <span className="truncate">{t.pageCocktail}</span>
             </a>
 
@@ -204,14 +221,29 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 onPageChange('articles');
               }}
-              className={`py-2 px-1.5 rounded-lg text-xs font-bold tracking-wide transition-all duration-200 flex items-center justify-center gap-1.5 ${
+              className={`py-2 px-1 rounded-lg text-[11px] font-bold tracking-tight transition-all duration-200 flex items-center justify-center min-w-0 ${
                 activePage === 'articles'
                   ? 'text-white bg-[#e63946] shadow-sm shadow-[#e63946]/40'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
               }`}
             >
-              <span className="text-[10px] opacity-75">03</span>
               <span className="truncate">{t.pageArticles}</span>
+            </a>
+
+            <a
+              id="mobile-nav-experience-btn"
+              href={currentLang === 'vi' ? '/vn/experience' : '/experience'}
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange('experience');
+              }}
+              className={`py-2 px-1 rounded-lg text-[11px] font-bold tracking-tight transition-all duration-200 flex items-center justify-center min-w-0 ${
+                activePage === 'experience'
+                  ? 'text-white bg-[#e63946] shadow-sm shadow-[#e63946]/40'
+                  : 'text-white/70 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <span className="truncate">{t.pageExperience}</span>
             </a>
           </nav>
         </div>

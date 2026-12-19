@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
           </div>
 
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <a
               href={currentLang === 'vi' ? '/vn/food' : '/food'}
               onClick={(e) => {
@@ -92,6 +92,26 @@ export const Footer: React.FC<FooterProps> = ({
               </h4>
               <p className="text-[11px] text-white/60 font-normal mt-1 line-clamp-2">
                 {currentLang === 'vi' ? 'Khám phá ẩm thực fine dining & fusion đặc sắc nhất Hội An' : 'Curated fine dining & fusion guide updated 10/2026'}
+              </p>
+            </a>
+
+            <a
+              href={currentLang === 'vi' ? '/vn/experience' : '/experience'}
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange('experience');
+              }}
+              className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#e63946]/50 cursor-pointer transition-all group block no-underline text-inherit"
+            >
+              <div className="flex items-center justify-between text-xs font-semibold text-[#e63946] uppercase mb-2">
+                <span>04</span>
+                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+              <h4 className="font-display font-dm-sans text-sm sm:text-base font-bold text-white group-hover:text-[#e63946] transition-colors">
+                {t.footerExperienceCardTitle}
+              </h4>
+              <p className="text-[11px] text-white/60 font-normal mt-1 line-clamp-2">
+                {t.footerExperienceCardDesc}
               </p>
             </a>
           </div>

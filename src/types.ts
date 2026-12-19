@@ -1,6 +1,51 @@
 export type Language = 'en' | 'vi';
 
-export type ActivePage = 'food' | 'cocktail' | 'articles';
+export type ActivePage = 'food' | 'cocktail' | 'articles' | 'experience';
+
+export interface ExperienceReview {
+  id: string;
+  author: string;
+  location?: string;
+  rating: number;
+  date: string;
+  text: string;
+  avatar?: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  number: string;
+  airbnbId: string;
+  airbnbUrl: string;
+  title: string;
+  titleVi: string;
+  subtitle: string;
+  subtitleVi: string;
+  price: string;
+  priceVi: string;
+  priceValue: number;
+  priceUnit: string;
+  priceUnitVi: string;
+  duration?: string;
+  durationVi?: string;
+  languages: string;
+  languagesVi: string;
+  host?: string;
+  location: string;
+  locationVi: string;
+  description: string;
+  descriptionVi: string;
+  highlights: string[];
+  highlightsVi: string[];
+  included: string[];
+  includedVi: string[];
+  rating?: string;
+  reviewCount?: number;
+  initialReviews?: ExperienceReview[];
+  image: string;
+  imageAlt: string;
+  imageAltVi: string;
+}
 
 export type FoodCategory = 'starter' | 'main' | 'dessert' | 'addon';
 
