@@ -46,9 +46,49 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Tư vấn hương vị cùng bartender',
       'Ly cocktail signature thiết kế riêng & thẻ công thức viết tay',
     ],
-    rating: '4.91',
-    reviewCount: 22,
+    rating: '4.93',
+    reviewCount: 27,
     initialReviews: [
+      {
+        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4NDg2MzExMTk1NjQ5NjIwMzE=',
+        author: 'Tikesha',
+        location: 'Boston, MA',
+        rating: 5,
+        date: 'December 2026',
+        text: 'Great overall experience and the host was great!',
+        avatar:
+          'https://a0.muscache.com/im/pictures/user/1c7d21bb-dffa-4729-9102-1a87b25ed239.jpg?aki_policy=profile_x_medium',
+      },
+      {
+        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4NDcyMTE3NTkzMzM0MTk2MTI=',
+        author: 'Anetty',
+        location: 'Tallinn, Estonia',
+        rating: 5,
+        date: 'December 2026',
+        text: 'Unique experience with professional bartenders!!',
+        avatar:
+          'https://a0.muscache.com/im/pictures/user/User-236053009/original/12b238a1-c261-4997-8534-00e651d1d64a.jpeg?aki_policy=profile_x_medium',
+      },
+      {
+        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4NDcxODE1ODA2MDc2NzIxMDQ=',
+        author: 'Nathaniel',
+        location: '',
+        rating: 5,
+        date: 'December 2026',
+        text: 'An absolutely fantastic experience at Saime in Hoi An!\n\nMy partner, a few friends and I attended the cocktail-making class and had an amazing time. The atmosphere was relaxed, welcoming and full of good energy.\n\nA massive shout-out to JJ, who was an incredible host. He was friendly, supportive, patient and encouraging throughout. He made us feel comfortable, encouraged us to be creative and was genuinely a pleasure to spend time with.\n\nI particularly loved creating a cocktail based on my own flavour preferences and receiving a personalised recipe booklet, souvenir keyring and lovely Christmas card. These thoughtful touches made the experience extra special.\n\nYou can genuinely feel the passion behind Saime, not just for cocktails but for bringing people together.\n\nI’d highly recommend this experience to anyone visiting Hoi An, whether with friends or as a couple.\n\nThank you, JJ and the entire Saime team. I’d absolutely love to come back!\n\n5/5 experience! ❤️🍹',
+        avatar:
+          'https://a0.muscache.com/im/pictures/user/eacbbf0b-9415-4930-85f1-c169815c8c7f.jpg?aki_policy=profile_x_medium',
+      },
+      {
+        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4NDcxODE1NjIzMDIzNzcwNTE=',
+        author: 'Arben',
+        location: 'London, United Kingdom',
+        rating: 5,
+        date: 'December 2026',
+        text: 'Great experience, Jay is a great host',
+        avatar:
+          'https://a0.muscache.com/im/pictures/user/ceb2a59a-f178-4f17-9749-9fffd5849bc5.jpg?aki_policy=profile_x_medium',
+      },
       {
         id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4NDM0MzY5MDAxMjkxMzc5MzI=',
         author: 'Judie',
@@ -78,46 +118,6 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         text: 'Cocktails were delicious. Great concept. We also ordered food from the restaurant and everything was soooo good',
         avatar:
           'https://a0.muscache.com/im/pictures/user/64dfa02a-ee92-48fb-8547-32a4aa8e8865.jpg?aki_policy=profile_x_medium',
-      },
-      {
-        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4MzUxMTcwNjEwMzg2ODM5MzU=',
-        author: 'Mdm Trieu',
-        location: '',
-        rating: 5,
-        date: 'December 2026',
-        text: 'Easily my favorite experience in Hoi An. Creating a custom cocktail tailored to my own taste and getting behind the bar to shake and garnish was so special. Recommend if you want something personal and off the beaten path !',
-        avatar:
-          'https://a0.muscache.com/im/pictures/user/User-562485548/original/0d37d8e4-17fd-46d6-b36a-9ec51a253c24.jpeg?aki_policy=profile_x_medium',
-      },
-      {
-        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE3ODA1MzI0MjY2NDQ5Mjc1MDA=',
-        author: 'Valerie',
-        location: 'England, United Kingdom',
-        rating: 5,
-        date: 'September 2026',
-        text: 'Jay was amazing. A lovely way to spend an evening, thank you.',
-        avatar:
-          'https://a0.muscache.com/im/pictures/user/22cfce98-3d7b-4563-a8c1-609e27b92ffc.jpg?aki_policy=profile_x_medium',
-      },
-      {
-        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE3NzA0MTU3Mjc5NzQxNzAwMzE=',
-        author: 'Saloni',
-        location: 'Mumbai, India',
-        rating: 5,
-        date: 'September 2026',
-        text: 'We had an incredible time and fun discovering our tastes. To our surprise, the cocktails turned out exactly how we imagined them to be. A fun experience for everyone in Hoi an to try out!',
-        avatar:
-          'https://a0.muscache.com/im/pictures/user/d3136880-2289-452e-a13e-b126a3a532a8.jpg?aki_policy=profile_x_medium',
-      },
-      {
-        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE3NTg2MzgxNTM2NzY5ODE0MTM=',
-        author: 'Hannah',
-        location: 'Singapore',
-        rating: 5,
-        date: 'August 2026',
-        text: "We love the experience. It was unique and fun. Each cocktail is catered personally to our group members and the garnish was beautiful. I'd definitely recommend and come back for this experience.",
-        avatar:
-          'https://a0.muscache.com/im/pictures/user/User-104232659/original/3c077d58-a316-4b23-bb22-161a7443927a.jpeg?aki_policy=profile_x_medium',
       },
     ],
     image:
@@ -171,8 +171,18 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Một chai siro phở thủ công mang về làm quà',
     ],
     rating: '5.0',
-    reviewCount: 5,
+    reviewCount: 7,
     initialReviews: [
+      {
+        id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4NTAxNzEzMjE4MTY4MDUzMzY=',
+        author: 'Li Ying',
+        location: 'Singapore',
+        rating: 5,
+        date: 'December 2026',
+        text: 'Such a fun and delightful experience! The class was engaging, enjoyable and definitely something a little different from the usual activities in Hoi An. Our Pho cocktail turned out surprisingly refreshing.\n\nAfter the workshop, we also tried some unusual local cuisine inspired cocktails. Every drink tasted surprisingly great! It was fascinating to see how familiar Vietnamese flavours could be transformed into creative cocktails.',
+        avatar:
+          'https://a0.muscache.com/im/pictures/user/User/original/e26439ce-3588-4ef8-9aff-e6790f640b80.jpeg?aki_policy=profile_x_medium',
+      },
       {
         id: 'QWN0aXZpdHlMaXN0aW5nUmV2aWV3OjE4MzY1ODE3MDk4NjM4NDA5NDY=',
         author: 'Mdm Trieu',
